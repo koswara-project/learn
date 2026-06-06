@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Pecahan Kelas 5 SD</title>
+    <!-- Tailwind CSS untuk Desain yang Responsif dan Menarik -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Google: Poppins agar tampilan ramah anak -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0fdf4; /* Hijau muda segar */
+        }
+        .bouncing {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .pop-effect {
+            animation: pop 0.3s ease-out;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+        /* Animasi Pin Karakter di Tangga */
+        .character-pin {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800">
+
+    <!-- Header / Navbar Pembelajaran -->
+    <header class="bg-emerald-600 text-white shadow-md p-4 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white text-emerald-600 p-2 rounded-full shadow-inner">
+                    <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold tracking-wide">Kelas 5: Petualangan Pecahan</h1>
+                    <p class="text-xs text-emerald-100">Belajar Matematika Jadi Seru & Mudah!</p>
+                </div>
+            </div>
+            
+            <!-- Indikator Dinamis (Menyesuaikan Mode) -->
+            <div id="header-stats" class="flex items-center space-x-4">
+                <div id="stat-score-container" class="bg-emerald-700 px-3 py-1.5 rounded-full text-sm font-semibold flex items-center space-x-1">
+                    <i class="fa-solid fa-star text-amber-300"></i>
+                    <span>Skor: <span id="header-score">0</span></span>
+                </div>
+                <div id="stat-level-container" class="bg-emerald-700 px-3 py-1.5 rounded-full text-sm font-semibold flex items-center space-x-1">
+                    <i class="fa-solid fa-trophy text-yellow-300"></i>
+                    <span>Sihir: Lv.<span id="header-level">1</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama Game -->
+    <main class="max-w-4xl w-full mx-auto p-4 flex-grow flex flex-col justify-center">
+        
+        <!-- Layar Mulai / Selamat Datang -->
+        <section id="screen-start" class="bg-white rounded-3xl p-6 md:p-10 shadow-xl border-4 border-emerald-200 text-center pop-effect">
+            <div class="bouncing mb-6">
+                <span class="text-7xl">🍕</span>
+                <span class="text-7xl">🦁</span>
+                <span class="text-7xl">🐼</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-emerald-600 mb-3">Selamat Datang, Petualang Cilik!</h2>
+            <p class="text-slate-600 max-w-lg mx-auto mb-8">
+                Halo anak hebat Kelas 5! Mari kita taklukkan pecahan matematika lewat petualangan seru ini. Pilih modemu untuk mulai belajar!
+            </p>
+            
+            <!-- Grid Pilihan Mode -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto mb-8">
+                <!-- Card Mode Mandiri -->
+                <button onclick="selectMode('solo')" class="bg-gradient-to-br from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border-4 border-emerald-300 rounded-3xl p-6 text-left transition transform hover:-translate-y-1 active:scale-95 shadow-md flex flex-col justify-between h-full group">
+                    <div>
+                        <div class="bg-emerald-500 text-white w-12 h-12 rounded-2xl flex items-center justify-center text-xl mb-4 shadow">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <h3 class="font-black text-xl text-emerald-800 mb-2">Mode Mandiri</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Bermain sendiri mengumpulkan skor tertinggi dengan bantuan visual kue pecahan interaktif untuk melatih pemahamanmu!
+                        </p>
+                    </div>
+                    <span class="mt-6 text-emerald-600 font-extrabold text-sm flex items-center">
+                        Mulai Belajar <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                    </span>
+                </button>
+
+                <!-- Card Mode Duel Tangga -->
+                <button onclick="selectMode('duel')" class="bg-gradient-to-br from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 border-4 border-amber-300 rounded-3xl p-6 text-left transition transform hover:-translate-y-1 active:scale-95 shadow-md flex flex-col justify-between h-full group">
+                    <div>
+                        <div class="bg-amber-500 text-white w-12 h-12 rounded-2xl flex items-center justify-center text-xl mb-4 shadow">
+                            <i class="fa-solid fa-stairs"></i>
+                        </div>
+                        <h3 class="font-black text-xl text-amber-800 mb-2">Duel Tangga (2 Pemain)</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Berkompetisi seru bersama teman! Benar naik tangga, salah turun tangga. Siapa yang mencapai puncak tangga ke-10 duluan?
+                        </p>
+                    </div>
+                    <span class="mt-6 text-amber-600 font-extrabold text-sm flex items-center">
+                        Mulai Duel Seru <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                    </span>
+                </button>
+            </div>
+
+            <div class="max-w-md mx-auto bg-slate-50 p-4 rounded-2xl border border-slate-200 text-left text-xs text-slate-500">
+                <h4 class="font-bold mb-1"><i class="fa-solid fa-circle-info mr-1 text-emerald-600"></i> Materi Yang Diujikan:</h4>
+                Penyederhanaan, Penjumlahan, Pengurangan (Penyebut Sama & Beda), Perkalian, & Pembagian Pecahan sesuai Kurikulum Matematika Kelas 5 SD.
+            </div>
+        </section>
+
+        <!-- Layar Permainan (Gameplay) -->
+        <section id="screen-game" class="hidden bg-white rounded-3xl p-5 md:p-8 shadow-xl border-4 border-emerald-200 pop-effect">
+            
+            <!-- Info Progress Tingkat Kemajuan (Mode Solo) -->
+            <div id="solo-progress-bar" class="flex justify-between items-center mb-6 bg-slate-50 p-3 rounded-2xl border border-slate-100 text-xs md:text-sm">
+                <div class="flex items-center space-x-2">
+                    <span class="font-bold text-slate-500">Misi:</span>
+                    <span id="question-counter" class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded font-bold">1 / 10</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="font-bold text-slate-500">Tipe Soal:</span>
+                    <span id="question-type" class="bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full font-bold">Menyederhanakan</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="font-bold text-slate-500">Nyawa:</span>
+                    <div id="lives-container" class="flex text-rose-500 space-x-1"></div>
+                </div>
+            </div>
+
+            <!-- Info Giliran (Mode Duel Tangga) -->
+            <div id="duel-progress-bar" class="hidden flex-col md:flex-row justify-between items-center mb-6 bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 text-sm gap-3">
+                <div class="flex items-center space-x-3 w-full md:w-auto justify-center">
+                    <span class="font-bold text-slate-500">GILIRAN SAAT INI:</span>
+                    <div id="turn-badge" class="px-4 py-1.5 rounded-full font-extrabold text-white text-base shadow-sm">
+                        🦁 Player 1 (Singa)
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2 text-xs">
+                    <span id="duel-question-type" class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full font-bold">Menyederhanakan</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-xs font-bold text-red-600 bg-red-100 px-2.5 py-1 rounded-md">🦁 P1 Tangga: <span id="p1-stair-val" class="font-black text-sm">0</span></div>
+                    <div class="text-xs font-bold text-blue-600 bg-blue-100 px-2.5 py-1 rounded-md">🐼 P2 Tangga: <span id="p2-stair-val" class="font-black text-sm">0</span></div>
+                </div>
+            </div>
+
+            <!-- Area Soal dan Visualisasi Utama -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-8">
+                
+                <!-- Sisi Kiri: Pertanyaan Matematika & Input Jawaban -->
+                <div id="question-box-wrapper" class="flex flex-col items-center justify-center p-6 bg-emerald-50/50 rounded-2xl border border-dashed border-emerald-300">
+                    <h3 class="text-sm font-semibold text-emerald-800 uppercase tracking-widest mb-4">Selesaikan Pertanyaan Ini:</h3>
+                    
+                    <!-- Pertanyaan Utama -->
+                    <div id="question-container" class="flex items-center justify-center space-x-4 my-4">
+                        <!-- Komponen pecahan akan di-inject lewat JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Sisi Kanan: Visualisasi Bergantung Mode -->
+                <div class="flex flex-col items-center justify-center">
+                    
+                    <!-- Visual Kue Pecahan (Hanya Tampil di Mode Solo atau Opsional) -->
+                    <div id="solo-visualizer" class="flex flex-col items-center w-full">
+                        <h4 class="text-sm font-semibold text-slate-500 mb-3"><i class="fa-solid fa-chart-pie mr-1 text-emerald-500"></i> Alat Bantu Visual (Kue Pecahan)</h4>
+                        <div class="relative w-40 h-40 md:w-48 md:h-48 bg-slate-100 rounded-full border-4 border-slate-300 flex items-center justify-center overflow-hidden">
+                            <canvas id="fraction-canvas" width="200" height="200" class="w-full h-full"></canvas>
+                        </div>
+                        <p id="canvas-caption" class="text-xs text-slate-500 mt-3 text-center px-4">
+                            Gambar di atas memvisualisasikan pecahan pertama agar lebih mudah dipahami.
+                        </p>
+                    </div>
+
+                    <!-- Visual Tangga Kompetisi (Hanya Tampil di Mode Duel) -->
+                    <div id="duel-visualizer" class="hidden flex-col items-center w-full">
+                        <h4 class="text-sm font-semibold text-amber-800 mb-2 flex items-center">
+                            <i class="fa-solid fa-stairs mr-2 text-amber-500"></i> Tangga Petualangan Pecahan (Target: Tangga 10!)
+                        </h4>
+                        
+                        <!-- Papan Tangga Vertikal Modern -->
+                        <div class="w-full max-w-sm bg-slate-100 rounded-2xl p-4 border border-slate-300 shadow-inner flex flex-col space-y-1">
+                            
+                            <!-- Generator Anak Tangga dari 10 (Puncak) ke 0 (Dasar) -->
+                            <div id="staircase-container" class="flex flex-col space-y-1">
+                                <!-- Anak tangga akan di-render di sini menggunakan JavaScript -->
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Pilihan Jawaban (A, B, C, D) -->
+            <div class="mb-6">
+                <h3 class="text-center font-bold text-slate-600 mb-4">Klik salah satu jawaban yang menurutmu benar:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button onclick="checkAnswer(0)" id="btn-opt-0" class="opt-btn bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-400 p-4 rounded-2xl text-left flex items-center justify-between transition-all duration-200 group active:scale-95">
+                        <div class="flex items-center space-x-4">
+                            <span class="bg-slate-200 group-hover:bg-emerald-200 text-slate-700 group-hover:text-emerald-700 font-bold px-3 py-1.5 rounded-xl text-lg">A</span>
+                            <div id="text-opt-0" class="text-lg font-bold text-slate-800"></div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-emerald-400"></i>
+                    </button>
+                    
+                    <button onclick="checkAnswer(1)" id="btn-opt-1" class="opt-btn bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-400 p-4 rounded-2xl text-left flex items-center justify-between transition-all duration-200 group active:scale-95">
+                        <div class="flex items-center space-x-4">
+                            <span class="bg-slate-200 group-hover:bg-emerald-200 text-slate-700 group-hover:text-emerald-700 font-bold px-3 py-1.5 rounded-xl text-lg">B</span>
+                            <div id="text-opt-1" class="text-lg font-bold text-slate-800"></div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-emerald-400"></i>
+                    </button>
+
+                    <button onclick="checkAnswer(2)" id="btn-opt-2" class="opt-btn bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-400 p-4 rounded-2xl text-left flex items-center justify-between transition-all duration-200 group active:scale-95">
+                        <div class="flex items-center space-x-4">
+                            <span class="bg-slate-200 group-hover:bg-emerald-200 text-slate-700 group-hover:text-emerald-700 font-bold px-3 py-1.5 rounded-xl text-lg">C</span>
+                            <div id="text-opt-2" class="text-lg font-bold text-slate-800"></div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-emerald-400"></i>
+                    </button>
+
+                    <button onclick="checkAnswer(3)" id="btn-opt-3" class="opt-btn bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-400 p-4 rounded-2xl text-left flex items-center justify-between transition-all duration-200 group active:scale-95">
+                        <div class="flex items-center space-x-4">
+                            <span class="bg-slate-200 group-hover:bg-emerald-200 text-slate-700 group-hover:text-emerald-700 font-bold px-3 py-1.5 rounded-xl text-lg">D</span>
+                            <div id="text-opt-3" class="text-lg font-bold text-slate-800"></div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-emerald-400"></i>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Layar Feedback Kunci / Penjelasan Pembelajaran (Modal Pop-up) -->
+        <div id="feedback-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+            <div class="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border-4 transform transition-all scale-100" id="modal-box">
+                <div class="text-center mb-4">
+                    <div id="feedback-icon" class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl mb-3">
+                        <!-- Icon Jempol atau Silang -->
+                    </div>
+                    <h3 id="feedback-title" class="text-2xl font-black mb-1"></h3>
+                    <p id="feedback-subtitle" class="text-sm font-semibold text-slate-500"></p>
+                </div>
+
+                <!-- Hasil Konsekuensi Tangga (Hanya Muncul jika Mode Duel) -->
+                <div id="duel-feedback-step-info" class="hidden text-center py-2 px-4 rounded-full font-bold mb-4 text-sm">
+                    <!-- Text: Lion naik ke anak tangga 3! -->
+                </div>
+
+                <!-- Bagian Penjelasan Cara Guru -->
+                <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 mb-6 text-sm">
+                    <h4 class="font-bold text-amber-800 mb-1.5 flex items-center">
+                        <i class="fa-solid fa-lightbulb mr-2 text-lg"></i>
+                        Cara Pintar Guru SD:
+                    </h4>
+                    <p id="feedback-explanation" class="text-slate-700 leading-relaxed">
+                        <!-- Penjelasan logis/cara mudah pengerjaan di-render di sini -->
+                    </p>
+                </div>
+
+                <!-- Tombol Lanjut -->
+                <button onclick="closeFeedbackAndContinue()" id="btn-next" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 px-6 rounded-2xl shadow-md transition active:scale-95 flex items-center justify-center space-x-2 text-lg">
+                    <span id="btn-next-text">Lanjut Misi Berikutnya</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Layar Hasil Akhir (Game Over / Selesai) -->
+        <section id="screen-result" class="hidden bg-white rounded-3xl p-6 md:p-10 shadow-xl border-4 border-emerald-200 text-center pop-effect">
+            <div id="result-icon" class="text-7xl mb-4">🏆</div>
+            <h2 id="result-title" class="text-3xl font-extrabold text-emerald-600 mb-2">Hebat! Kamu Menyelesaikan Misi!</h2>
+            <p id="result-text" class="text-slate-600 max-w-md mx-auto mb-6">
+                Selamat! Kamu telah berjuang menyelesaikan seluruh tantangan hitung pecahan hari ini.
+            </p>
+
+            <!-- Statistik Permainan Solo -->
+            <div id="result-stats-solo" class="grid grid-cols-2 gap-4 max-w-sm mx-auto mb-8">
+                <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100">
+                    <div class="text-xs text-slate-500 uppercase tracking-wider font-bold">Skor Akhir</div>
+                    <div id="result-score" class="text-3xl font-black text-emerald-600">0</div>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100">
+                    <div class="text-xs text-slate-500 uppercase tracking-wider font-bold">Benar</div>
+                    <div id="result-correct" class="text-3xl font-black text-blue-600">0 / 10</div>
+                </div>
+            </div>
+
+            <!-- Statistik Hasil Permainan Duel -->
+            <div id="result-stats-duel" class="hidden flex-col items-center max-w-md mx-auto mb-8 bg-amber-50 rounded-2xl border-2 border-amber-200 p-6">
+                <h3 class="font-bold text-amber-800 text-lg mb-4">Klasemen Akhir Pertandingan</h3>
+                <div class="flex justify-around w-full">
+                    <div class="flex flex-col items-center">
+                        <span class="text-4xl">🦁</span>
+                        <span class="font-bold text-slate-700 mt-1">Player 1</span>
+                        <span class="text-xs text-slate-500 mt-1">Anak Tangga</span>
+                        <span id="duel-final-p1" class="text-3xl font-extrabold text-red-600">0</span>
+                    </div>
+                    <div class="w-0.5 bg-slate-300 self-stretch"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-4xl">🐼</span>
+                        <span class="font-bold text-slate-700 mt-1">Player 2</span>
+                        <span class="text-xs text-slate-500 mt-1">Anak Tangga</span>
+                        <span id="duel-final-p2" class="text-3xl font-extrabold text-blue-600">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pesan Motivasi dari Guru -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-8 max-w-lg mx-auto text-sm text-left relative">
+                <div class="absolute -top-3 left-6 bg-emerald-500 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">Pesan Ibu/Bapak Guru:</div>
+                <p id="teacher-message" class="text-slate-600 italic mt-1">
+                    "Matematika adalah bahasa alam semesta. Setiap kali kamu mencoba, otakmu tumbuh lebih kuat. Pertahankan prestasimu ya!"
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4">
+                <button onclick="restartGame()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-3 px-8 rounded-full shadow-md transition active:scale-95 inline-flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Main Lagi</span>
+                </button>
+                <button onclick="goToStart()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold py-3 px-8 rounded-full border border-slate-300 transition active:scale-95 inline-flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Halaman Utama</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-900 text-emerald-200 text-center py-4 text-xs">
+        <div class="max-w-4xl mx-auto px-4">
+            <p>&copy; 2026 Media Belajar Pecahan Kelas 5 SD. Dibuat dengan cinta untuk anak-anak cerdas Indonesia.</p>
+        </div>
+    </footer>
+
+    <!-- Audio Efek Alternatif (Sintetis via Web Audio API) -->
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSound(type) {
+            if (!audioCtx) return;
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime); // A3
+                osc.frequency.setValueAtTime(147, audioCtx.currentTime + 0.1); // D3
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'complete') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(587.33, audioCtx.currentTime + 0.1); // D5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.2); // E5
+                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.3); // G5
+                osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.4); // C6
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.8);
+            }
+        }
+    </script>
+
+    <!-- Mesin Logika Game Utama -->
+    <script>
+        // State Konfigurasi Game
+        let gameMode = 'solo'; // 'solo' atau 'duel'
+        
+        // State Pemain Mandiri (Solo)
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctAnswersCount = 0;
+        let lives = 3;
+        const totalQuestions = 10;
+        
+        // State Pemain Duel (2 Pemain)
+        let player1Step = 0; // Mulai anak tangga 0
+        let player2Step = 0; // Mulai anak tangga 0
+        let currentTurn = 1; // 1 = Player 1, 2 = Player 2
+        
+        // Shared Questions
+        let questionsList = [];
+        let currentQuestion = null;
+
+        // FPB untuk Menyederhanakan Pecahan
+        function findGCD(a, b) {
+            return b ? findGCD(b, a % b) : a;
+        }
+
+        // Memilih Mode Permainan dari Layar Awal
+        function selectMode(mode) {
+            gameMode = mode;
+            
+            // Konfigurasi Header Stats
+            const scoreContainer = document.getElementById('stat-score-container');
+            const levelContainer = document.getElementById('stat-level-container');
+            if (gameMode === 'duel') {
+                scoreContainer.classList.add('hidden');
+                levelContainer.classList.add('hidden');
+            } else {
+                scoreContainer.classList.remove('hidden');
+                levelContainer.classList.remove('hidden');
+            }
+
+            startGame();
+        }
+
+        // Generator Soal Acak
+        function generateQuestions() {
+            const list = [];
+            const types = ['simplify', 'add_same', 'sub_same', 'add_diff', 'sub_diff', 'multiply', 'divide'];
+            
+            // Generate soal dinamis (bisa dipakai tak terbatas untuk duel)
+            const count = gameMode === 'duel' ? 30 : totalQuestions; 
+            
+            for (let i = 0; i < count; i++) {
+                let type;
+                if (i < 2) {
+                    type = 'simplify';
+                } else if (i < 6) {
+                    type = types[Math.floor(Math.random() * 3)];
+                } else if (i < 12) {
+                    type = types[Math.floor(Math.random() * 5)];
+                } else {
+                    type = types[Math.floor(Math.random() * types.length)];
+                }
+                list.push(createSingleQuestion(type));
+            }
+            return list;
+        }
+
+        // Generator Soal Satuan Kelas 5
+        function createSingleQuestion(type) {
+            let q = { type: type, displayType: '', num1: 1, den1: 2, num2: 1, den2: 2, op: '', ansNum: 1, ansDen: 2, options: [], explanation: '' };
+
+            switch(type) {
+                case 'simplify':
+                    const factor = Math.floor(Math.random() * 3) + 2; // 2, 3, 4
+                    const baseNum = Math.floor(Math.random() * 4) + 1; // 1 s.d 4
+                    const baseDen = baseNum + (Math.floor(Math.random() * 3) + 1);
+                    
+                    q.num1 = baseNum * factor;
+                    q.den1 = baseDen * factor;
+                    
+                    const gcd = findGCD(baseNum, baseDen);
+                    q.ansNum = baseNum / gcd;
+                    q.ansDen = baseDen / gcd;
+                    
+                    q.displayType = "Sederhanakan Pecahan";
+                    q.op = "simplify";
+                    q.explanation = `Untuk menyederhanakan pecahan <b>${q.num1}/${q.den1}</b>, bagilah pembilang dan penyebut dengan angka terbesar yang bisa membagi keduanya (FPB), yaitu <b>${factor}</b>.<br><br>👉 Pembilang: ${q.num1} ÷ ${factor} = <b>${q.ansNum}</b><br>👉 Penyebut: ${q.den1} ÷ ${factor} = <b>${q.ansDen}</b><br><br>Maka, bentuk paling sederhananya adalah <b>${q.ansNum}/${q.ansDen}</b>.`;
+                    break;
+
+                case 'add_same':
+                    const commonDen = Math.floor(Math.random() * 5) + 4; // 4 s.d 8
+                    const n1 = Math.floor(Math.random() * 3) + 1;
+                    const n2 = Math.floor(Math.random() * (commonDen - n1 - 1)) + 1;
+
+                    q.num1 = n1;
+                    q.den1 = commonDen;
+                    q.num2 = n2;
+                    q.den2 = commonDen;
+                    q.op = "+";
+                    
+                    const sumNum = n1 + n2;
+                    const gcdAdd = findGCD(sumNum, commonDen);
+                    q.ansNum = sumNum / gcdAdd;
+                    q.ansDen = commonDen / gcdAdd;
+
+                    q.displayType = "Penjumlahan Penyebut Sama";
+                    q.explanation = `Karena penyebutnya sudah sama (yaitu <b>${commonDen}</b>), kita hanya perlu menjumlahkan angka pembilangnya saja!<br><br>👉 Pembilang: ${n1} + ${n2} = <b>${sumNum}</b><br>👉 Penyebut tetap: <b>${commonDen}</b><br>👉 Hasil mentah: ${sumNum}/${commonDen}<br><br>Jika disederhanakan dengan membagi FPB (${gcdAdd}), maka hasilnya menjadi <b>${q.ansNum}/${q.ansDen}</b>.`;
+                    break;
+
+                case 'sub_same':
+                    const commonDenSub = Math.floor(Math.random() * 5) + 4;
+                    const subN1 = Math.floor(Math.random() * (commonDenSub - 2)) + 2;
+                    const subN2 = Math.floor(Math.random() * (subN1 - 1)) + 1;
+
+                    q.num1 = subN1;
+                    q.den1 = commonDenSub;
+                    q.num2 = subN2;
+                    q.den2 = commonDenSub;
+                    q.op = "-";
+
+                    const diffNum = subN1 - subN2;
+                    const gcdSub = findGCD(diffNum, commonDenSub);
+                    q.ansNum = diffNum / gcdSub;
+                    q.ansDen = commonDenSub / gcdSub;
+
+                    q.displayType = "Pengurangan Penyebut Sama";
+                    q.explanation = `Karena penyebutnya sudah sama (yaitu <b>${commonDenSub}</b>), kita langsung mengurangkan pembilangnya saja!<br><br>👉 Pembilang: ${subN1} - ${subN2} = <b>${diffNum}</b><br>👉 Penyebut tetap: <b>${commonDenSub}</b><br>👉 Hasil mentah: ${diffNum}/${commonDenSub}<br><br>Jika disederhanakan dengan membagi FPB (${gcdSub}), maka hasilnya menjadi <b>${q.ansNum}/${q.ansDen}</b>.`;
+                    break;
+
+                case 'add_diff':
+                    const d1 = Math.random() < 0.5 ? 2 : 3;
+                    const d2 = d1 === 2 ? 3 : 5;
+                    const numA = 1;
+                    const numB = 1;
+
+                    q.num1 = numA;
+                    q.den1 = d1;
+                    q.num2 = numB;
+                    q.den2 = d2;
+                    q.op = "+";
+
+                    const kpk = d1 * d2;
+                    const crossNum = (numA * d2) + (numB * d1);
+                    const gcdAddDiff = findGCD(crossNum, kpk);
+
+                    q.ansNum = crossNum / gcdAddDiff;
+                    q.ansDen = kpk / gcdAddDiff;
+
+                    q.displayType = "Penjumlahan Penyebut Berbeda";
+                    q.explanation = `Untuk menjumlahkan pecahan dengan penyebut berbeda (<b>${d1}</b> dan <b>${d2}</b>), kita harus menyamakan penyebutnya dahulu menggunakan KPK (yaitu <b>${kpk}</b>).<br><br>👉 Ubah pecahan 1: (${numA} × ${d2}) / (${d1} × ${d2}) = <b>${numA * d2}/${kpk}</b><br>👉 Ubah pecahan 2: (${numB} × ${d1}) / (${d2} × ${d1}) = <b>${numB * d1}/${kpk}</b><br>👉 Jumlahkan: ${numA * d2} + ${numB * d1} = <b>${crossNum}</b><br><br>Maka hasilnya adalah <b>${q.ansNum}/${q.ansDen}</b>.`;
+                    break;
+
+                case 'sub_diff':
+                    const sd1 = 2;
+                    const sd2 = 5;
+                    
+                    q.num1 = 1;
+                    q.den1 = sd1;
+                    q.num2 = 1;
+                    q.den2 = sd2;
+                    q.op = "-";
+
+                    const skpk = sd1 * sd2;
+                    const scrossNum = (1 * sd2) - (1 * sd1);
+                    const gcdSubDiff = findGCD(scrossNum, skpk);
+
+                    q.ansNum = scrossNum / gcdSubDiff;
+                    q.ansDen = skpk / gcdSubDiff;
+
+                    q.displayType = "Pengurangan Penyebut Berbeda";
+                    q.explanation = `Penyebut pecahan berbeda (<b>${sd1}</b> dan <b>${sd2}</b>). Mari kita samakan menggunakan KPK (yaitu <b>${skpk}</b>).<br><br>👉 Ubah pecahan 1: (1 × 5) / 10 = <b>5/10</b><br>👉 Ubah pecahan 2: (1 × 2) / 10 = <b>2/10</b><br>👉 Kurangkan: 5 - 2 = <b>3</b><br><br>Hasilnya adalah <b>${q.ansNum}/${q.ansDen}</b>.`;
+                    break;
+
+                case 'multiply':
+                    const mNum1 = Math.floor(Math.random() * 2) + 1;
+                    const mDen1 = Math.floor(Math.random() * 2) + 3;
+                    const mNum2 = Math.floor(Math.random() * 2) + 1;
+                    const mDen2 = Math.floor(Math.random() * 2) + 3;
+
+                    q.num1 = mNum1;
+                    q.den1 = mDen1;
+                    q.num2 = mNum2;
+                    q.den2 = mDen2;
+                    q.op = "×";
+
+                    const rawMultNum = mNum1 * mNum2;
+                    const rawMultDen = mDen1 * mDen2;
+                    const gcdMult = findGCD(rawMultNum, rawMultDen);
+
+                    q.ansNum = rawMultNum / gcdMult;
+                    q.ansDen = rawMultDen / gcdMult;
+
+                    q.displayType = "Perkalian Pecahan";
+                    q.explanation = `Perkalian pecahan adalah bagian paling asyik! Kita hanya perlu mengalikan langsung pembilang dengan pembilang, dan penyebut dengan penyebut.<br><br>👉 Atas × Atas: ${mNum1} × ${mNum2} = <b>${rawMultNum}</b><br>👉 Bawah × Bawah: ${mDen1} × ${mDen2} = <b>${rawMultDen}</b><br><br>Jika disederhanakan, pecahan ${rawMultNum}/${rawMultDen} menjadi <b>${q.ansNum}/${q.ansDen}</b>.`;
+                    break;
+
+                case 'divide':
+                    const dNum1 = 1;
+                    const dDen1 = Math.floor(Math.random() * 2) + 2;
+                    const dNum2 = 1;
+                    const dDen2 = Math.floor(Math.random() * 2) + 3;
+
+                    q.num1 = dNum1;
+                    q.den1 = dDen1;
+                    q.num2 = dNum2;
+                    q.den2 = dDen2;
+                    q.op = "÷";
+
+                    const rawDivNum = dNum1 * dDen2;
+                    const rawDivDen = dDen1 * dNum2;
+                    const gcdDiv = findGCD(rawDivNum, rawDivDen);
+
+                    q.ansNum = rawDivNum / gcdDiv;
+                    q.ansDen = rawDivDen / gcdDiv;
+
+                    q.displayType = "Pembagian Pecahan";
+                    q.explanation = `Untuk membagi pecahan, caranya adalah dengan membalik pecahan kedua lalu mengubah operasi menjadi perkalian (Metode Putar & Kali)!<br><br>👉 Soal: ${dNum1}/${dDen1} ÷ ${dNum2}/${dDen2}<br>👉 Diubah: ${dNum1}/${dDen1} × <b>${dDen2}/${dNum2}</b><br>👉 Atas × Atas: ${dNum1} × ${dDen2} = <b>${rawDivNum}</b><br>👉 Bawah × Bawah: ${dDen1} × ${dNum2} = <b>${rawDivDen}</b><br><br>Hasil akhirnya adalah <b>${q.ansNum}/${q.ansDen}</b>.`;
+                    break;
+            }
+
+            const optionsSet = new Set();
+            optionsSet.add(`${q.ansNum}/${q.ansDen}`);
+
+            while (optionsSet.size < 4) {
+                let randomNum = q.ansNum + (Math.floor(Math.random() * 5) - 2);
+                let randomDen = q.ansDen + (Math.floor(Math.random() * 5) - 2);
+
+                if (randomNum <= 0) randomNum = Math.floor(Math.random() * 3) + 1;
+                if (randomDen <= randomNum) randomDen = randomNum + (Math.floor(Math.random() * 3) + 1);
+
+                const simplifiedGCD = findGCD(randomNum, randomDen);
+                const item = `${randomNum / simplifiedGCD}/${randomDen / simplifiedGCD}`;
+                
+                if (item !== "0/1" && randomDen !== 0) {
+                    optionsSet.add(item);
+                }
+            }
+
+            q.options = Array.from(optionsSet).sort(() => Math.random() - 0.5);
+            return q;
+        }
+
+        // Menggambar Tangga Kompetisi ke DOM
+        function renderStaircase() {
+            const container = document.getElementById('staircase-container');
+            container.innerHTML = '';
+
+            // Membuat tangga vertikal dari Step 10 ke Step 0
+            for (let i = 10; i >= 0; i--) {
+                const isPuncak = i === 10;
+                const isDasar = i === 0;
+                
+                let stepBg = 'bg-white border-slate-200';
+                if (isPuncak) {
+                    stepBg = 'bg-gradient-to-r from-yellow-100 to-amber-100 border-yellow-400 font-extrabold text-amber-900';
+                } else if (isDasar) {
+                    stepBg = 'bg-slate-200 border-slate-300 text-slate-500';
+                }
+
+                // Cek apakah ada pemain di tangga ini
+                const hasP1 = player1Step === i;
+                const hasP2 = player2Step === i;
+
+                container.innerHTML += `
+                    <div class="flex items-center space-x-2 w-full">
+                        <!-- Label Level Tangga -->
+                        <span class="text-xs font-bold text-slate-400 w-6 text-right">${i}</span>
+                        
+                        <!-- Pijakan Tangga -->
+                        <div class="flex-grow ${stepBg} border rounded-xl p-2 flex items-center justify-between shadow-sm relative h-11">
+                            <span class="text-xs font-semibold ${isPuncak ? 'text-amber-800' : 'text-slate-600'}">
+                                ${isPuncak ? '👑 PUNCAK MATEMATIKA' : `Anak Tangga ${i}`}
+                            </span>
+                            
+                            <!-- Wadah Karakter yang Sedang Berdiri -->
+                            <div class="flex space-x-2 pr-2">
+                                ${hasP1 ? '<span class="text-2xl character-pin animate-bounce" title="Player 1">🦁</span>' : ''}
+                                ${hasP2 ? '<span class="text-2xl character-pin animate-bounce" title="Player 2">🐼</span>' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Mulai Game Baru
+        function startGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            correctAnswersCount = 0;
+            lives = 3;
+            player1Step = 0;
+            player2Step = 0;
+            currentTurn = 1;
+
+            questionsList = generateQuestions();
+            
+            // Atur Layout Mode
+            const soloProgress = document.getElementById('solo-progress-bar');
+            const duelProgress = document.getElementById('duel-progress-bar');
+            const soloVisual = document.getElementById('solo-visualizer');
+            const duelVisual = document.getElementById('duel-visualizer');
+
+            if (gameMode === 'solo') {
+                soloProgress.classList.remove('hidden');
+                duelProgress.classList.add('hidden');
+                soloVisual.classList.remove('hidden');
+                duelVisual.classList.add('hidden');
+            } else {
+                soloProgress.classList.add('hidden');
+                duelProgress.classList.remove('hidden');
+                soloVisual.classList.add('hidden');
+                duelVisual.classList.remove('hidden');
+                renderStaircase();
+            }
+
+            updateHeader();
+            showScreen('screen-game');
+            loadQuestion();
+        }
+
+        function restartGame() {
+            startGame();
+        }
+
+        function goToStart() {
+            showScreen('screen-start');
+        }
+
+        function updateHeader() {
+            if (gameMode === 'solo') {
+                document.getElementById('header-score').innerText = score;
+                let level = 1;
+                if (score >= 80) level = 5;
+                else if (score >= 60) level = 4;
+                else if (score >= 40) level = 3;
+                else if (score >= 20) level = 2;
+
+                document.getElementById('header-level').innerText = level;
+                
+                const livesContainer = document.getElementById('lives-container');
+                livesContainer.innerHTML = '';
+                for (let i = 0; i < 3; i++) {
+                    if (i < lives) {
+                        livesContainer.innerHTML += '<i class="fa-solid fa-heart text-lg"></i>';
+                    } else {
+                        livesContainer.innerHTML += '<i class="fa-regular fa-heart text-lg text-slate-300"></i>';
+                    }
+                }
+            } else {
+                // Update Badge Tangga Duel
+                document.getElementById('p1-stair-val').innerText = player1Step;
+                document.getElementById('p2-stair-val').innerText = player2Step;
+                
+                const turnBadge = document.getElementById('turn-badge');
+                const boxWrapper = document.getElementById('question-box-wrapper');
+                
+                if (currentTurn === 1) {
+                    turnBadge.className = "px-4 py-1.5 rounded-full font-extrabold text-white text-base shadow-sm bg-red-500";
+                    turnBadge.innerHTML = '🦁 Player 1 (Singa)';
+                    boxWrapper.className = "flex flex-col items-center justify-center p-6 bg-red-50/50 rounded-2xl border-2 border-dashed border-red-300 transition-all";
+                } else {
+                    turnBadge.className = "px-4 py-1.5 rounded-full font-extrabold text-white text-base shadow-sm bg-blue-500";
+                    turnBadge.innerHTML = '🐼 Player 2 (Panda)';
+                    boxWrapper.className = "flex flex-col items-center justify-center p-6 bg-blue-50/50 rounded-2xl border-2 border-dashed border-blue-300 transition-all";
+                }
+            }
+        }
+
+        function loadQuestion() {
+            // Cek kondisi akhir permainan sebelum memuat soal baru
+            if (gameMode === 'solo' && (currentQuestionIndex >= totalQuestions || lives <= 0)) {
+                endGame();
+                return;
+            }
+            if (gameMode === 'duel' && (player1Step >= 10 || player2Step >= 10)) {
+                endGame();
+                return;
+            }
+
+            currentQuestion = questionsList[currentQuestionIndex];
+            
+            // Konfigurasi visual berdasarkan mode permainan
+            if (gameMode === 'solo') {
+                document.getElementById('question-counter').innerText = `${currentQuestionIndex + 1} / ${totalQuestions}`;
+                document.getElementById('question-type').innerText = currentQuestion.displayType;
+            } else {
+                document.getElementById('duel-question-type').innerText = `Kategori Soal: ${currentQuestion.displayType}`;
+                renderStaircase();
+            }
+
+            // Render komponen pecahan
+            const qContainer = document.getElementById('question-container');
+            qContainer.innerHTML = '';
+
+            const themeColorClass = (gameMode === 'duel' && currentTurn === 1) ? 'text-red-600 border-red-600' : 'text-emerald-700 border-emerald-700';
+            const generalNumColor = (gameMode === 'duel') ? (currentTurn === 1 ? 'text-red-700' : 'text-blue-700') : 'text-slate-700';
+
+            if (currentQuestion.op === 'simplify') {
+                qContainer.innerHTML = `
+                    <div class="flex flex-col items-center">
+                        <span class="text-3xl font-extrabold ${themeColorClass.split(' ')[0]}">${currentQuestion.num1}</span>
+                        <div class="w-12 h-1 ${themeColorClass.split(' ')[1] || 'bg-emerald-700'} my-1 rounded"></div>
+                        <span class="text-3xl font-extrabold ${themeColorClass.split(' ')[0]}">${currentQuestion.den1}</span>
+                    </div>
+                    <span class="text-2xl font-bold text-slate-400 mx-2">=</span>
+                    <span class="text-3xl font-extrabold text-slate-400">?</span>
+                `;
+            } else {
+                qContainer.innerHTML = `
+                    <div class="flex flex-col items-center">
+                        <span class="text-3xl font-extrabold ${generalNumColor}">${currentQuestion.num1}</span>
+                        <div class="w-12 h-1 bg-slate-700 my-1 rounded"></div>
+                        <span class="text-3xl font-extrabold ${generalNumColor}">${currentQuestion.den1}</span>
+                    </div>
+                    <span class="text-4xl font-extrabold text-amber-500 mx-3">${currentQuestion.op}</span>
+                    <div class="flex flex-col items-center">
+                        <span class="text-3xl font-extrabold ${generalNumColor}">${currentQuestion.num2}</span>
+                        <div class="w-12 h-1 bg-slate-700 my-1 rounded"></div>
+                        <span class="text-3xl font-extrabold ${generalNumColor}">${currentQuestion.den2}</span>
+                    </div>
+                    <span class="text-2xl font-bold text-slate-400 mx-2">=</span>
+                    <span class="text-3xl font-extrabold text-slate-400">?</span>
+                `;
+            }
+
+            // Render opsi tombol
+            for (let i = 0; i < 4; i++) {
+                const optString = currentQuestion.options[i];
+                const parts = optString.split('/');
+                const num = parts[0];
+                const den = parts[1];
+
+                const optContainer = document.getElementById(`text-opt-${i}`);
+                optContainer.innerHTML = `
+                    <div class="inline-flex items-center space-x-1">
+                        <span class="font-extrabold">${num}</span>
+                        <span class="text-slate-400 font-bold">/</span>
+                        <span class="font-extrabold">${den}</span>
+                    </div>
+                `;
+
+                const btn = document.getElementById(`btn-opt-${i}`);
+                btn.className = "opt-btn bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-400 p-4 rounded-2xl text-left flex items-center justify-between transition-all duration-200 group active:scale-95 w-full";
+            }
+
+            // Di Mode Solo, gambar Kue Pecahan di Canvas
+            if (gameMode === 'solo') {
+                drawFractionPie(currentQuestion.num1, currentQuestion.den1);
+            }
+        }
+
+        // Menggambar Kue Pecahan
+        function drawFractionPie(numerator, denominator) {
+            const canvas = document.getElementById('fraction-canvas');
+            if (!canvas.getContext) return;
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const radius = Math.min(width, height) / 2 - 15;
+
+            ctx.clearRect(0, 0, width, height);
+
+            if (denominator <= 0 || denominator > 30) {
+                denominator = 4;
+                numerator = 1;
+            }
+
+            const sliceAngle = (2 * Math.PI) / denominator;
+
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+            ctx.fillStyle = '#f1f5f9';
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.stroke();
+
+            for (let i = 0; i < numerator; i++) {
+                const startAngle = i * sliceAngle - Math.PI / 2;
+                const endAngle = startAngle + sliceAngle;
+
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = '#10b981';
+                ctx.fill();
+            }
+
+            for (let i = 0; i < denominator; i++) {
+                const angle = i * sliceAngle - Math.PI / 2;
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(centerX + radius * Math.cos(angle), centerY + radius * Math.sin(angle));
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+            }
+
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+            ctx.strokeStyle = '#059669';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            document.getElementById('canvas-caption').innerHTML = `
+                Gambar Kue Pecahan untuk pecahan pertama: <span class="text-emerald-600 font-extrabold">${numerator}/${denominator}</span><br>
+                (Bagian berwarna hijau menunjukkan porsi yang dimiliki)
+            `;
+        }
+
+        // Memeriksa Jawaban yang Dipilih
+        function checkAnswer(selectedIndex) {
+            const chosenAnswer = currentQuestion.options[selectedIndex];
+            const correctAnswer = `${currentQuestion.ansNum}/${currentQuestion.ansDen}`;
+
+            const modal = document.getElementById('feedback-modal');
+            const modalBox = document.getElementById('modal-box');
+            const fIcon = document.getElementById('feedback-icon');
+            const fTitle = document.getElementById('feedback-title');
+            const fSubtitle = document.getElementById('feedback-subtitle');
+            const fExplanation = document.getElementById('feedback-explanation');
+            const nextBtnText = document.getElementById('btn-next-text');
+            const stairInfo = document.getElementById('duel-feedback-step-info');
+            
+            const isCorrect = (chosenAnswer === correctAnswer);
+
+            // Highlight border jawaban terpilih
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`btn-opt-${i}`);
+                if (currentQuestion.options[i] === correctAnswer) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                } else if (i === selectedIndex) {
+                    btn.classList.add('border-rose-500', 'bg-rose-50');
+                }
+            }
+
+            if (gameMode === 'solo') {
+                stairInfo.classList.add('hidden');
+                if (isCorrect) {
+                    playSound('correct');
+                    score += 10;
+                    correctAnswersCount++;
+
+                    modalBox.className = "bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border-4 border-emerald-400 pop-effect";
+                    fIcon.className = "w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl mb-3 bg-emerald-100 text-emerald-600";
+                    fIcon.innerHTML = '<i class="fa-solid fa-thumbs-up"></i>';
+                    fTitle.innerText = "Luar Biasa, Benar! 🎉";
+                    fTitle.className = "text-2xl font-black text-emerald-600 mb-1";
+                    fSubtitle.innerText = `Jawabanmu: ${chosenAnswer} (Tepat Sekali)`;
+                } else {
+                    playSound('wrong');
+                    lives--;
+
+                    modalBox.className = "bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border-4 border-rose-400 pop-effect";
+                    fIcon.className = "w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl mb-3 bg-rose-100 text-rose-600";
+                    fIcon.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+                    fTitle.innerText = "Ayo Coba Lagi! 💪";
+                    fTitle.className = "text-2xl font-black text-rose-600 mb-1";
+                    fSubtitle.innerText = `Kamu memilih ${chosenAnswer}, yang benar adalah ${correctAnswer}`;
+                }
+                nextBtnText.innerText = "Lanjut Misi Berikutnya";
+
+            } else {
+                // LOGIKA MODE DUEL (BERKOMPETISI NAIK TURUN TANGGA)
+                stairInfo.classList.remove('hidden');
+                const pName = currentTurn === 1 ? 'Player 1 (Singa 🦁)' : 'Player 2 (Panda 🐼)';
+                const pColor = currentTurn === 1 ? 'text-red-600 bg-red-50 border border-red-200' : 'text-blue-600 bg-blue-50 border border-blue-200';
+                
+                let stepChangeText = "";
+
+                if (isCorrect) {
+                    playSound('correct');
+                    // Naik Tangga
+                    if (currentTurn === 1) {
+                        player1Step = Math.min(10, player1Step + 1);
+                        stepChangeText = `🦁 Singa naik ke anak tangga <b>${player1Step}</b>!`;
+                    } else {
+                        player2Step = Math.min(10, player2Step + 1);
+                        stepChangeText = `🐼 Panda naik ke anak tangga <b>${player2Step}</b>!`;
+                    }
+
+                    modalBox.className = "bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border-4 border-emerald-400 pop-effect";
+                    fIcon.className = "w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl mb-3 bg-emerald-100 text-emerald-600";
+                    fIcon.innerHTML = '<i class="fa-solid fa-stairs"></i>';
+                    fTitle.innerText = "Benar & Naik Tangga! 🚀";
+                    fTitle.className = "text-2xl font-black text-emerald-600 mb-1";
+                    fSubtitle.innerText = `${pName} menjawab ${chosenAnswer}`;
+                } else {
+                    playSound('wrong');
+                    // Turun Tangga
+                    if (currentTurn === 1) {
+                        player1Step = Math.max(0, player1Step - 1);
+                        stepChangeText = `🦁 Singa turun ke anak tangga <b>${player1Step}</b>.`;
+                    } else {
+                        player2Step = Math.max(0, player2Step - 1);
+                        stepChangeText = `🐼 Panda turun ke anak tangga <b>${player2Step}</b>.`;
+                    }
+
+                    modalBox.className = "bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border-4 border-rose-400 pop-effect";
+                    fIcon.className = "w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl mb-3 bg-rose-100 text-rose-600";
+                    fIcon.innerHTML = '<i class="fa-solid fa-angle-down"></i>';
+                    fTitle.innerText = "Salah & Turun Tangga... 📉";
+                    fTitle.className = "text-2xl font-black text-rose-600 mb-1";
+                    fSubtitle.innerText = `${pName} memilih ${chosenAnswer}. Jawaban yang tepat: ${correctAnswer}`;
+                }
+
+                stairInfo.innerHTML = stepChangeText;
+                stairInfo.className = `text-center py-2 px-4 rounded-full font-bold mb-4 text-sm ${pColor}`;
+                
+                // Jika sudah ada pemenang yang menyentuh tangga 10
+                if (player1Step >= 10 || player2Step >= 10) {
+                    nextBtnText.innerText = "Lihat Penobatan Juara!";
+                } else {
+                    nextBtnText.innerText = "Lanjut ke Giliran Berikutnya";
+                }
+            }
+
+            fExplanation.innerHTML = currentQuestion.explanation;
+            updateHeader();
+            modal.classList.remove('hidden');
+        }
+
+        // Lanjut atau Ganti Giliran Pemain
+        function closeFeedbackAndContinue() {
+            document.getElementById('feedback-modal').classList.add('hidden');
+            
+            if (gameMode === 'solo') {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                // Jika sudah ada pemenang yang sampai ke puncak (Tangga 10)
+                if (player1Step >= 10 || player2Step >= 10) {
+                    endGame();
+                } else {
+                    // Bergantian Giliran
+                    currentTurn = (currentTurn === 1) ? 2 : 1;
+                    currentQuestionIndex++;
+                    
+                    // Jaga-jaga jika soal di array habis, isi ulang secara dinamis
+                    if (currentQuestionIndex >= questionsList.length) {
+                        questionsList = questionsList.concat(generateQuestions());
+                    }
+                    
+                    updateHeader();
+                    loadQuestion();
+                }
+            }
+        }
+
+        // Mengakhiri Permainan
+        function endGame() {
+            playSound('complete');
+            showScreen('screen-result');
+
+            const rTitle = document.getElementById('result-title');
+            const rIcon = document.getElementById('result-icon');
+            const rMessage = document.getElementById('teacher-message');
+            const rText = document.getElementById('result-text');
+
+            const statsSolo = document.getElementById('result-stats-solo');
+            const statsDuel = document.getElementById('result-stats-duel');
+
+            if (gameMode === 'solo') {
+                statsSolo.classList.remove('hidden');
+                statsDuel.classList.add('hidden');
+
+                document.getElementById('result-score').innerText = score;
+                document.getElementById('result-correct').innerText = `${correctAnswersCount} / ${totalQuestions}`;
+
+                if (lives <= 0) {
+                    rIcon.innerText = "❤️‍🩹";
+                    rTitle.innerText = "Bagus Sekali Usahamu!";
+                    rTitle.className = "text-3xl font-extrabold text-amber-500 mb-2";
+                    rMessage.innerText = `"Jangan berkecil hati ya! Kesalahan adalah bukti bahwa kamu sedang belajar. Mari kita ulangi sekali lagi bersama Ibu/Bapak Guru, kamu pasti bisa menjadi ahli pecahan!"`;
+                } else if (score >= 80) {
+                    rIcon.innerText = "👑🏆";
+                    rTitle.innerText = "Master Pecahan Sejati!";
+                    rTitle.className = "text-3xl font-extrabold text-emerald-600 mb-2";
+                    rMessage.innerText = `"Ibu/Bapak Guru sangat bangga padamu! Nilaimu sempurna atau hampir sempurna. Kamu hebat sekali dalam memahami konsep pecahan. Pertahankan prestasimu di kelas ya!"`;
+                } else {
+                    rIcon.innerText = "⭐✨";
+                    rTitle.innerText = "Hebat! Petualangan Selesai!";
+                    rTitle.className = "text-3xl font-extrabold text-blue-600 mb-2";
+                    rMessage.innerText = `"Kerja bagus! Kamu berhasil melewati tantangan ini dengan baik. Berlatih sedikit lagi maka kamu akan mendapatkan skor sempurna. Tetap semangat belajar ya!"`;
+                }
+                rText.innerText = "Selamat! Kamu telah berjuang menyelesaikan seluruh tantangan hitung pecahan hari ini.";
+
+            } else {
+                // GAME OVER UNTUK MODE DUEL KOMPETISI TANGGA
+                statsSolo.classList.add('hidden');
+                statsDuel.classList.remove('hidden');
+
+                document.getElementById('duel-final-p1').innerText = player1Step;
+                document.getElementById('duel-final-p2').innerText = player2Step;
+
+                if (player1Step >= 10) {
+                    rIcon.innerText = "🦁👑🥇";
+                    rTitle.innerText = "Player 1 (Singa) Juara!";
+                    rTitle.className = "text-3xl font-extrabold text-red-600 mb-2";
+                    rText.innerText = "Singa berhasil menaklukkan Puncak Matematika Tangga ke-10 lebih cepat!";
+                    rMessage.innerText = `"Selamat untuk Player 1! Kelincahan logikamu luar biasa. Untuk Player 2, kamu juga sudah bertarung dengan sangat hebat, selisih sedikit saja! Ayo buktikan di pertandingan ulang!"`;
+                } else {
+                    rIcon.innerText = "🐼👑🥇";
+                    rTitle.innerText = "Player 2 (Panda) Juara!";
+                    rTitle.className = "text-3xl font-extrabold text-blue-600 mb-2";
+                    rText.innerText = "Panda berhasil menaklukkan Puncak Matematika Tangga ke-10 lebih cepat!";
+                    rMessage.innerText = `"Selamat untuk Player 2! Strategi dan ketelitian pecahannya luar biasa mantap. Untuk Player 1, jangan menyerah ya! Otakmu bertambah cerdas setiap kali berlatih!"`;
+                }
+            }
+        }
+
+        // Tampilan Layar Navigator
+        function showScreen(screenId) {
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
